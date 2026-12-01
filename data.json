@@ -1,0 +1,208 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$lvbFjOfGXs4i4W9crzELMD$6J9J+4fSjbFQhXJZI7rMacKoON+EOObocyOcwl9gkLc=",
+    "last_login": "2026-11-30T10:57:33.141Z",
+    "is_superuser": true,
+    "username": "rockey",
+    "first_name": "",
+    "last_name": "",
+    "email": "rockeykusatha01@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-30T05:50:58.214Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "core.profile",
+  "pk": 2,
+  "fields": {
+    "name": "Rockey Kusatha",
+    "roles": "Django Backend Developer",
+    "tagline": "I am a Backend Developer",
+    "about": "A backend developer who cares about how things work and how they feel.\r\n\r\nI am a BCA student at Samriddhi College, Tribhuvan University, with a focus on backend development.\r\n\r\nI recently completed a Python and Django internship at Nava Lumiq Tech, where I worked on real backend features, APIs and database design under mentorship.\r\n\r\nI like clean data models, readable code and small details that make an interface feel considered.",
+    "photo": "",
+    "resume": "resume/Rockey_CV.docx",
+    "email": "rockeykusatha01@gmail.com",
+    "phone": "+977-9860916735",
+    "location": "Bhaktapur",
+    "github": "https://github.com/rockeykusatha",
+    "linkedin": "https://www.linkedin.com/in/rockey-kusatha-1356aa26a/",
+    "twitter": "https://x.com/RockeyKusatha",
+    "available": false
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 1,
+  "fields": {
+    "name": "Python",
+    "category": "backend",
+    "level": 90,
+    "order": 0
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 2,
+  "fields": {
+    "name": "Django",
+    "category": "backend",
+    "level": 90,
+    "order": 1
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 3,
+  "fields": {
+    "name": "REST APIs",
+    "category": "backend",
+    "level": 75,
+    "order": 2
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 4,
+  "fields": {
+    "name": "SQL and ORM",
+    "category": "backend",
+    "level": 75,
+    "order": 3
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 5,
+  "fields": {
+    "name": "HTML and CSS",
+    "category": "frontend",
+    "level": 95,
+    "order": 4
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 6,
+  "fields": {
+    "name": "JavaScript",
+    "category": "frontend",
+    "level": 75,
+    "order": 5
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 7,
+  "fields": {
+    "name": "Git and GitHub",
+    "category": "tools",
+    "level": 80,
+    "order": 6
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 8,
+  "fields": {
+    "name": "Linux",
+    "category": "tools",
+    "level": 60,
+    "order": 7
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 10,
+  "fields": {
+    "name": "Fast APIs",
+    "category": "backend",
+    "level": 60,
+    "order": 0
+  }
+},
+{
+  "model": "core.project",
+  "pk": 1,
+  "fields": {
+    "title": "Task Manager API",
+    "summary": "A REST API for teams to create, assign and track tasks, with token auth and filtering.",
+    "tech": "Django, DRF, SQLite",
+    "image": "",
+    "live_url": "",
+    "repo_url": "",
+    "featured": true,
+    "order": 1
+  }
+},
+{
+  "model": "core.project",
+  "pk": 2,
+  "fields": {
+    "title": "College Notice Board",
+    "summary": "A web app where departments post notices and students subscribe by program and semester.",
+    "tech": "Django, Bootstrap, PostgreSQL",
+    "image": "",
+    "live_url": "",
+    "repo_url": "",
+    "featured": true,
+    "order": 2
+  }
+},
+{
+  "model": "core.project",
+  "pk": 3,
+  "fields": {
+    "title": "Expense Tracker",
+    "summary": "Track daily spending by category and see monthly charts on a clean dashboard.",
+    "tech": "Django, Chart.js, JavaScript",
+    "image": "",
+    "live_url": "",
+    "repo_url": "",
+    "featured": false,
+    "order": 3
+  }
+},
+{
+  "model": "core.project",
+  "pk": 4,
+  "fields": {
+    "title": "Grihalaya Sewa",
+    "summary": "It's a house/room renting or selling platform where useres can buy/sell their houses. \r\nIt is an academic project.",
+    "tech": "HTML, CSS, Tailwind, Django, SQLite",
+    "image": "",
+    "live_url": "",
+    "repo_url": "",
+    "featured": false,
+    "order": 0
+  }
+},
+{
+  "model": "core.experience",
+  "pk": 1,
+  "fields": {
+    "kind": "work",
+    "title": "Backend Developer Intern",
+    "organization": "Nava Lumiq Tech",
+    "period": "Nov 2026",
+    "description": "Built Django features, wrote REST endpoints and worked with the team on database design and code review.",
+    "order": 1
+  }
+},
+{
+  "model": "core.experience",
+  "pk": 2,
+  "fields": {
+    "kind": "education",
+    "title": "BCA, th Semester",
+    "organization": "Samriddhi College, Tribhuvan University",
+    "period": "In progress",
+    "description": "Bachelor of Computer Application with coursework in programming, databases and web technologies.",
+    "order": 1
+  }
+}
+]

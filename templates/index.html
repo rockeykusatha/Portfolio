@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% if not profile %}
+<main class="empty">
+  <h1>Your portfolio is empty</h1>
+  <p>Run <code>python manage.py seed</code> or add a Profile in <a href="/admin/">/admin</a>.</p>
+</main>
+{% else %}
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#home" class="nav__brand" aria-label="{{ profile.name }}, home">
+      <span class="nav__logo">{{ profile.initials }}</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="#home" class="is-active">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progress" id="progress"></div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero__bg" aria-hidden="true">
+      <span class="blob blob--a"></span>
+      <span class="blob blob--b"></span>
+      <span class="blob blob--c"></span>
+      <span class="grid-lines"></span>
+    </div>
+
+    <div class="container hero__inner">
+      <div class="hero__text">
+        {% if profile.available %}
+        <p class="badge"><span class="pulse"></span>Open to internships and junior roles</p>
+        {% endif %}
+        <p class="hero__hello">Hi, I am</p>
+        <h1 class="hero__name" id="heroName" data-text="{{ profile.name }}">{{ profile.name }}</h1>
+        <p class="hero__role">
+          <span class="hero__role-static">I am a</span>
+          <span class="typed" id="typed" data-roles='{{ profile.role_list|join:"|" }}'>{{ profile.role_list.0 }}</span><span class="caret"></span>
+        </p>
+        <p class="hero__tagline">{{ profile.tagline }}</p>
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary">See my work</a>
+          {% if profile.resume %}
+          <a href="{{ profile.resume.url }}" class="btn btn--ghost" download>Download CV</a>
+          {% else %}
+          <a href="#contact" class="btn btn--ghost">Get in touch</a>
+          {% endif %}
+        </div>
+        <ul class="socials">
+          {% if profile.github %}<li><a href="{{ profile.github }}" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a></li>{% endif %}
+          {% if profile.linkedin %}<li><a href="{{ profile.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zM10 9.5h3.8v1.6h.1c.5-1 1.9-2 3.9-2 4.2 0 5 2.7 5 6.3v5.1h-4v-4.5c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4v4.6h-4z"/></svg></a></li>{% endif %}
+          {% if profile.twitter %}<li><a href="{{ profile.twitter }}" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.2 2h3.3l-7.2 8.3L22.8 22h-6.6l-5.2-6.800L5 22H1.700l7.700-8.800L1.300 2H8l4.700 6.200zm-1.2 18h1.8L7.100 3.900H5.2z"/></svg></a></li>{% endif %}
+          <li><a href="mailto:{{ profile.email }}" aria-label="Email"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>
+        </ul>
+      </div>
+
+      <div class="hero__visual">
+        <div class="avatar">
+          <span class="avatar__ring"></span>
+          <span class="avatar__ring avatar__ring--2"></span>
+          <div class="avatar__img">
+            {% if profile.photo %}<img src="{{ profile.photo.url }}" alt="Portrait of {{ profile.name }}">{% else %}<span>{{ profile.initials }}</span>{% endif %}
+          </div>
+          <div class="chip chip--a"><b>{{ stats.projects }}</b> projects</div>
+          <div class="chip chip--b"><b>Django</b> backend</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-hint" aria-label="Scroll to about"><span></span></a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container about">
+      <div class="about__head reveal">
+        <h2>About me</h2>
+        <p class="lead">A backend developer who cares about how things work and how they feel.</p>
+      </div>
+      <div class="about__body reveal">
+        {% for p in profile.about_paragraphs %}<p>{{ p }}</p>{% endfor %}
+        <ul class="facts">
+          {% if profile.location %}<li><span>Based in</span>{{ profile.location }}</li>{% endif %}
+          <li><span>Email</span><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>
+          {% if profile.phone %}<li><span>Phone</span>{{ profile.phone }}</li>{% endif %}
+        </ul>
+        <div class="stats">
+          <div><b class="count" data-to="{{ stats.projects }}">0</b><span>Projects</span></div>
+          <div><b class="count" data-to="{{ stats.skills }}">0</b><span>Skills</span></div>
+          <div><b class="count" data-to="{{ stats.experience }}">0</b><span>Internships</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section section--alt" id="skills">
+    <div class="container">
+      <div class="section__head reveal">
+        <h2>Skills</h2>
+        <p class="lead">The tools I reach for most often.</p>
+      </div>
+      <div class="skill-grid">
+        {% for group, items in skill_groups.items %}
+        <article class="card skill-card reveal">
+          <h3>{{ group }}</h3>
+          {% for s in items %}
+          <div class="skill">
+            <div class="skill__row"><span>{{ s.name }}</span><span class="skill__pct">{{ s.level }}%</span></div>
+            <div class="skill__bar"><i style="--w: {{ s.level }}%"></i></div>
+          </div>
+          {% endfor %}
+        </article>
+        {% empty %}
+        <p>Add skills in the admin panel.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section__head reveal">
+        <h2>Projects</h2>
+        <p class="lead">Things I have built and shipped.</p>
+      </div>
+      <div class="project-grid">
+        {% for p in projects %}
+        <article class="project tilt reveal {% if p.featured %}project--featured{% endif %}">
+          <div class="project__media">
+            {% if p.image %}<img src="{{ p.image.url }}" alt="Screenshot of {{ p.title }}" loading="lazy">{% else %}<span class="project__ph">{{ p.title|slice:":1" }}</span>{% endif %}
+          </div>
+          <div class="project__body">
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.summary }}</p>
+            <ul class="tags">{% for t in p.tech_list %}<li>{{ t }}</li>{% endfor %}</ul>
+            <div class="project__links">
+              {% if p.live_url %}<a href="{{ p.live_url }}" target="_blank" rel="noopener">Live demo</a>{% endif %}
+              {% if p.repo_url %}<a href="{{ p.repo_url }}" target="_blank" rel="noopener">Source code</a>{% endif %}
+            </div>
+          </div>
+        </article>
+        {% empty %}
+        <p>Add projects in the admin panel.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="section section--alt" id="journey">
+    <div class="container">
+      <div class="section__head reveal">
+        <h2>Journey</h2>
+        <p class="lead">Where I have worked and studied.</p>
+      </div>
+      <div class="journey">
+        <div class="timeline reveal">
+          <h3>Experience</h3>
+          {% for e in work %}
+          <div class="tl-item">
+            <span class="tl-period">{{ e.period }}</span>
+            <h4>{{ e.title }}</h4>
+            <p class="tl-org">{{ e.organization }}</p>
+            <p>{{ e.description }}</p>
+          </div>
+          {% empty %}<p>No experience added yet.</p>{% endfor %}
+        </div>
+        <div class="timeline reveal">
+          <h3>Education</h3>
+          {% for e in education %}
+          <div class="tl-item">
+            <span class="tl-period">{{ e.period }}</span>
+            <h4>{{ e.title }}</h4>
+            <p class="tl-org">{{ e.organization }}</p>
+            <p>{{ e.description }}</p>
+          </div>
+          {% empty %}<p>No education added yet.</p>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container contact">
+      <div class="contact__intro reveal">
+        <h2>Let's work together</h2>
+        <p class="lead">Have an opportunity, a project idea or a question? Send a message and I will reply by email.</p>
+        <a class="contact__mail" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+      </div>
+      <form class="card form reveal" id="contactForm" action="{% url 'contact' %}" method="post" novalidate>
+        {% csrf_token %}
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Your email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Message<textarea name="message" rows="5" required></textarea></label>
+        <button type="submit" class="btn btn--primary">Send message</button>
+        <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; {% now "Y" %} {{ profile.name }}. Built with Django.</p>
+    <a href="#home">Back to top</a>
+  </div>
+</footer>
+{% endif %}
+{% endblock %}

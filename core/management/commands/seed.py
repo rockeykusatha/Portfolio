@@ -17,14 +17,14 @@ class Command(BaseCommand):
             tagline="I build reliable web backends with Python and Django, and turn them into products people enjoy using.",
             about=(
                 "I am a BCA student at Samriddhi College, Tribhuvan University, with a focus on backend development.\n\n"
-                "I recently completed a Python and Django internship at IriDescent Technologies, where I worked on "
+                "I recently completed a Python and Django internship at Nava Lumiq Tech, where I worked on "
                 "real backend features, APIs and database design under mentorship.\n\n"
                 "I like clean data models, readable code and small details that make an interface feel considered."
             ),
-            email="you@example.com",
+            email="rockeykusatha01@gmail.com",
             location="Bhaktapur, Nepal",
-            github="https://github.com/",
-            linkedin="https://linkedin.com/",
+            github="https://github.com/rockeykusatha",
+            linkedin="https://www.linkedin.com/in/rockey-kusatha-1356aa26a/",
             available=True,
         )
 
@@ -54,12 +54,12 @@ class Command(BaseCommand):
         )
 
         Experience.objects.create(
-            kind="work", title="Backend Developer Intern", organization="IriDescent Technologies",
+            kind="work", title="Backend Developer Intern", organization="Nava Lumiq Tech",
             period="Nov 2026", order=1,
             description="Built Django features, wrote REST endpoints and worked with the team on database design and code review.",
         )
         Experience.objects.create(
-            kind="education", title="BCA, 7th Semester", organization="Samriddhi College, Tribhuvan University",
+            kind="education", title="BCA, 8th Semester", organization="Samriddhi College, Tribhuvan University",
             period="In progress", order=1,
             description="Bachelor of Computer Application with coursework in programming, databases and web technologies.",
         )
